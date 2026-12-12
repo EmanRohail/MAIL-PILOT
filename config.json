@@ -1,0 +1,143 @@
+{
+  "owner_name": "Alina's Lab team",
+  "owner_context": "Alina's Lab is a Gen Z AI tech community. We get thousands of registrations for our events and programs. Write replies that are warm, upbeat and short, in a friendly Gen Z-appropriate tone without overdoing slang. Never promise seats, dates, prices or acceptance; say the team will confirm.",
+
+  "signature": "The Alina's Lab Team",
+
+  "known_facts": [
+    "Alina's Lab is a Gen Z community for people learning and building with AI.",
+    "EXAMPLE (lines starting with EXAMPLE are ignored - replace with real facts): Membership is free.",
+    "EXAMPLE: Hackathons are open to anyone aged 16+, including high school students.",
+    "EXAMPLE: Event registration is through the form on our Instagram bio link."
+  ],
+
+  "provider": "ollama",
+  "ollama_model": "qwen3:4b",
+  "ollama_url": "http://127.0.0.1:11434",
+
+  "claude_model": "claude-opus-5-5",
+  "effort": "low",
+
+  "poll_interval_seconds": 120,
+  "max_emails_per_run": 50,
+  "max_fetch_per_run": 1000,
+
+  "allow_auto_send": false,
+
+  "registration_confirmation": {
+    "enabled": true,
+    "subject": "You're registered! 🎉 - Alina's Lab",
+    "body": "Hi {first_name},\n\nThanks for registering with Alina's Lab! We've received your registration and you're on our list.\n\nThe team will email you with the details closer to the date. In the meantime, follow us on Instagram so you don't miss any updates.\n\nSee you soon!\nThe Alina's Lab Team",
+    "max_per_day": 500
+  },
+
+  "vip_groups": [
+    {
+      "name": "Sponsors",
+      "folder": "VIP/Sponsors",
+      "senders": ["@cloudstack.io", "EXAMPLE: add sponsor emails or @domains here"]
+    },
+    {
+      "name": "Partners",
+      "folder": "VIP/Partners",
+      "senders": ["@partnerco.com", "EXAMPLE: add partner emails or @domains here"]
+    },
+    {
+      "name": "Team",
+      "folder": "VIP/Team",
+      "senders": ["EXAMPLE: teammate@gmail.com"]
+    }
+  ],
+
+  "event_folders": {
+    "enabled": true,
+    "parent": "Registrations",
+    "other_folder": "Other",
+    "events": [
+      { "name": "AI Builders Bootcamp", "keywords": ["bootcamp"] },
+      { "name": "Prompt Engineering Workshop", "keywords": ["prompt engineering"] },
+      { "name": "Hackathon", "keywords": ["hackathon"] },
+      { "name": "Community Sign-ups", "keywords": ["community sign-up", "community signup", "join the community"] }
+    ]
+  },
+
+  "fast_rules": [
+    {
+      "name": "Tally registration",
+      "sender_contains": ["tally.so"],
+      "category": "registration"
+    }
+  ],
+
+  "folders": [
+    { "name": "INBOX", "only_unread": true },
+    { "name": "[Gmail]/Spam", "only_unread": false, "days": 7 }
+  ],
+
+  "categories": [
+    "registration",
+    "urgent",
+    "question",
+    "partnership",
+    "meeting",
+    "invoice_billing",
+    "newsletter",
+    "notification",
+    "personal",
+    "spam",
+    "other"
+  ],
+
+  "category_hints": {
+    "registration": "Someone signing up, registering, applying or RSVPing for an Alina's Lab event or program, including automatic form/registration notifications (Google Forms, Typeform, Tally, Luma, Eventbrite, website forms). Registrations do not need a reply.",
+    "question": "A real person asking the community something (about events, membership, how to join).",
+    "partnership": "Sponsors, collaborators, speakers, brands or other communities proposing to work together.",
+    "spam": "Only obvious scams, phishing or junk. When unsure, do NOT choose spam."
+  },
+
+  "rules": [
+    {
+      "name": "Rescue registrations from the spam folder",
+      "when": { "folder": ["[Gmail]/Spam"], "category": ["registration"] },
+      "actions": ["confirm_registration", "move:Registrations"]
+    },
+    {
+      "name": "Rescue other real mail from the spam folder",
+      "when": { "folder": ["[Gmail]/Spam"], "category": ["urgent", "question", "partnership", "meeting", "invoice_billing", "personal"] },
+      "actions": ["move:INBOX"]
+    },
+    {
+      "name": "File registrations",
+      "when": { "folder": ["INBOX"], "category": ["registration"] },
+      "actions": ["confirm_registration", "move:Registrations"]
+    },
+    {
+      "name": "Spam goes to junk",
+      "when": { "folder": ["INBOX"], "category": ["spam"] },
+      "actions": ["move:Junk", "mark_read"]
+    },
+    {
+      "name": "Newsletters and notifications get archived",
+      "when": { "folder": ["INBOX"], "category": ["newsletter", "notification"] },
+      "actions": ["move:Archive", "mark_read"]
+    },
+    {
+      "name": "Urgent mail is flagged and drafted",
+      "when": { "priority": ["high"] },
+      "actions": ["flag", "draft_reply"]
+    },
+    {
+      "name": "Draft replies for anything that needs one",
+      "when": { "needs_reply": true },
+      "actions": ["draft_reply"]
+    },
+    {
+      "name": "Example: auto-answer simple questions (only sends if allow_auto_send is true)",
+      "enabled": false,
+      "when": { "category": ["question"], "priority": ["low", "medium"] },
+      "actions": ["auto_reply"]
+    }
+  ],
+
+  "never_reply_to": ["noreply", "no-reply", "donotreply", "mailer-daemon", "notifications@"]
+}
